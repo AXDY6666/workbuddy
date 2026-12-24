@@ -7,7 +7,7 @@
 ## 安装（每人执行一次）
 
 ```
-/plugin marketplace add https://github.com/AXDY6666/workbuddy-
+/plugin marketplace add https://github.com/AXDY6666/workbuddy
 /plugin install workbuddy-daily-credits@workbuddy-daily-credits-market
 ```
 
