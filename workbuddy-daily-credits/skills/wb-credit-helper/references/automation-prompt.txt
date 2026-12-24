@@ -1,0 +1,20 @@
+运行 WorkBuddy 每日签到与成长中心领奖（wb-credit-helper 技能），完成后向用户汇报结果。
+
+执行步骤：
+1. 用完整路径的 Python 以 silent 模式运行签到脚本（结果会追加写入 signin.log）：
+   "C:\Users\<你的Windows用户名>\.workbuddy\binaries\python\versions\<版本号>\python.exe" "<技能完整路径>\scripts\signin.py" silent
+   注意：不要用 PATH 里的 python（它可能指向 WindowsApps 占位符而不可用）；<技能完整路径> 为本 SKILL.md 所在目录。
+2. 读取日志最后 3 行确认本次结果：signin.log 位于 <技能完整路径>\scripts\signin.log，一行一个 JSON，取最后一行即本轮结果。
+3. 按 SKILL.md 的汇报口径把结果转述给用户，不要原样贴 JSON：
+   - 签到成功：今日 +N 积分，连签 N 天，累计 N。
+   - 成长中心：用一句话概括本轮动作（领旅行礼物、派 Buddy 旅行、补登、连登兑换、盲盒等）。
+   - 若 needs_attention 为 true，说明 result 与原因，并给出对应处置建议。
+4. 今日已签过（result=ALREADY）属正常幂等结果，不算失败，照常汇报即可。
+
+边界与注意：
+- 只运行这一条命令；不要修改任何脚本、SKILL.md 或系统配置。
+- 派猫时序由脚本内部保证：每天这一轮先领前一天已到站的旅行积分（arrived→claim），领成功才派今天的猫（idle→depart），还在路上则跳过，无需额外操作。
+- 若报 AUTH_ERROR / HELPER_PROTOCOL，说明上游升级覆盖了本机运行时探测补丁，只报告原因，不要擅自扩大修改范围。
+- 若 NO_AUTH / AUTH_REJECTED，提示用户去 WorkBuddy 桌面端重新登录。
+
+配套定时规则（RRULE）：FREQ=DAILY;BYHOUR=9;BYMINUTE=0

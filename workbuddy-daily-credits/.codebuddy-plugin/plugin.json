@@ -1,0 +1,26 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "workbuddy-daily-credits",
+  "version": "1.0.0",
+  "description": "每天自动完成 WorkBuddy 签到、成长中心领奖与 Buddy 旅行派猫，并按口径汇报积分。",
+  "author": {
+    "name": "卢哥"
+  },
+  "license": "MIT",
+  "keywords": ["签到", "积分", "成长中心", "自动化", "WorkBuddy"],
+  "extensions": {
+    "ai.workbuddy": {
+      "schemaVersion": "1.0.0",
+      "display": {
+        "displayName": {
+          "zh": "每日签到领积分",
+          "en": "Daily Credits Helper"
+        },
+        "description": {
+          "zh": "每天自动签到、领成长中心奖励与旅行积分、派 Buddy 出门，一句话汇报结果；一人一机一账号，仅读本机登录态。",
+          "en": "Automates daily WorkBuddy check-in, growth-center rewards and Buddy travel on your own machine, with a concise report."
+        }
+      }
+    }
+  }
+}

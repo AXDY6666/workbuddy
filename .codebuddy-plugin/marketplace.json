@@ -1,0 +1,12 @@
+{
+  "name": "workbuddy-daily-credits-market",
+  "description": "每日签到领积分插件分发市场（WorkBuddy Daily Credits）",
+  "plugins": [
+    {
+      "name": "workbuddy-daily-credits",
+      "source": "./workbuddy-daily-credits",
+      "description": "每天自动完成 WorkBuddy 签到、成长中心领奖与 Buddy 旅行派猫，并按口径汇报积分。",
+      "version": "1.0.0"
+    }
+  ]
+}
